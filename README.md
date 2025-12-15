@@ -1,50 +1,186 @@
-# Welcome to your Expo app 👋
+# Tweet Searcher - Cross-Platform Mobile Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application for searching tweets by hashtag, featuring user authentication, dark/light mode theming, and a modern UI.
 
-## Get started
+## 📱 Features
 
-1. Install dependencies
+### 1. User Authentication
+- **Register**: Create a new account with username, email, and password
+- **Login**: Sign in with email/username and password
+- **Logout**: Securely end your session
+- **Session Management**: Uses AsyncStorage for local data persistence
+- **Input Validation**: Password strength and email format validation
 
+### 2. Tweet Search
+- **Hashtag Search**: Search for tweets using hashtags (e.g., #Flutter, #ReactNative)
+- **Real-time Results**: Instant tweet display after search
+- **Mock Data**: Uses static JSON data for tweet results
+- **Smart Filtering**: Case-insensitive hashtag matching
+
+### 3. User Interface
+- **Dark Mode**: Twitter-inspired dark theme (default)
+- **Light Mode**: Clean light theme option
+- **Theme Toggle**: Switch between themes with persistent storage
+- **Responsive Design**: Works on both iOS and Android
+- **Modern UI**: Matches the provided design mock-up
+
+### 4. Tweet Display
+- **Tweet Cards**: Display tweets with user info, content, and hashtags
+- **Interaction Buttons**: Like, retweet, and share buttons
+- **User Avatars**: Profile picture placeholders
+- **Hashtag Highlighting**: Clickable hashtags in blue
+
+## 🛠️ Tech Stack
+
+- **Framework**: React Native with Expo
+- **Styling**: NativeWind (Tailwind CSS for React Native)
+- **Navigation**: Expo Router
+- **Storage**: AsyncStorage for local data persistence
+- **Language**: TypeScript
+- **Icons**: Expo Vector Icons (Ionicons)
+
+## 📦 Installation
+
+1. **Clone the repository**
+   ```bash
+   cd /path/to/intern
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Start the development server**
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+4. **Run on your device**
+   - **Android**: Press `a` or run `npm run android`
+   - **iOS**: Press `i` or run `npm run ios` (macOS only)
+   - **Web**: Press `w` or run `npm run web`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📱 How to Use
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### First Time Setup
+1. Launch the app
+2. You'll be redirected to the Login screen
+3. Tap "Sign Up" to create a new account
+4. Fill in your username, email, and password
+5. Tap "Sign Up" to create your account
 
-## Get a fresh project
+### Using the App
+1. **Login**: Enter your credentials and tap "Sign In"
+2. **Search for Tweets**: 
+   - Enter a hashtag in the search bar (e.g., #Flutter, #CrossPlatform)
+   - Tap "Search Tweets" or press Enter
+   - View the results below
+3. **Toggle Theme**: Tap the moon/sun icon in the header
+4. **Logout**: Tap the profile icon in the header
 
-When you're ready, run:
+## 📂 Project Structure
 
-```bash
-npm run reset-project
+```
+intern/
+├── app/                      # App screens (Expo Router)
+│   ├── _layout.tsx          # Root layout with theme provider
+│   ├── index.tsx            # Initial route with auth check
+│   ├── login.tsx            # Login screen
+│   ├── register.tsx         # Registration screen
+│   └── home.tsx             # Main tweet search screen
+├── services/                # Business logic
+│   ├── auth.ts              # Authentication & theme services
+│   └── tweets.ts            # Tweet data & search service
+├── context/                 # React Context
+│   └── ThemeContext.tsx     # Theme management
+├── assets/                  # Images and static files
+├── tailwind.config.js       # Tailwind CSS configuration
+├── babel.config.js          # Babel configuration for NativeWind
+├── global.css               # Global styles
+└── package.json             # Dependencies
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🎨 Design Features
 
-## Learn more
+### Color Scheme
+- **Primary**: `#1D9BF0` (Twitter Blue)
+- **Dark Theme**:
+  - Background: `#15202B`
+  - Cards: `#1E2732`
+  - Text: `#E7E9EA`
+- **Light Theme**:
+  - Background: `#FFFFFF`
+  - Cards: `#F7F9F9`
+  - Text: `#0F1419`
 
-To learn more about developing your project with Expo, look at the following resources:
+### UI Components
+- Rounded corners (12-16px)
+- Card-based layout
+- Smooth transitions
+- Responsive text sizing
+- Icon-based navigation
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🔒 Security Note
 
-## Join the community
+This app uses local storage (AsyncStorage) for demonstration purposes. In a production environment, you should:
+- Use proper backend authentication
+- Encrypt sensitive data
+- Implement secure token management
+- Add biometric authentication
+- Use HTTPS for API calls
 
-Join our community of developers creating universal apps.
+## 📊 Mock Data
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The app includes 10 pre-populated tweets covering various hashtags:
+- #Flutter
+- #ReactNative
+- #CrossPlatform
+- #MobileDev
+- #LearningToCode
+- #UIDesign
+- And more...
+
+## 🐛 Troubleshooting
+
+### Metro Bundler Issues
+```bash
+npm start -- --reset-cache
+```
+
+### Clear Metro Cache
+```bash
+npx expo start -c
+```
+
+### Rebuild Dependencies
+```bash
+rm -rf node_modules
+npm install
+```
+
+## 📝 Notes
+
+- Authentication is handled locally using AsyncStorage
+- All tweet data is static/mock data
+- The app works offline once loaded
+- Session persists between app launches
+- Theme preference is saved locally
+
+## 🚀 Future Enhancements
+
+- [ ] Integration with Twitter API
+- [ ] Real-time tweet updates
+- [ ] User profile customization
+- [ ] Tweet bookmarking
+- [ ] Advanced search filters
+- [ ] Push notifications
+- [ ] Tweet composition
+
+## 📄 License
+
+This project was created for internship evaluation purposes.
+
+---
+
+**Developed with ❤️ using React Native and Expo**
