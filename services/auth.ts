@@ -17,16 +17,24 @@ export const authService = {
       const usersJson = await AsyncStorage.getItem(USERS_KEY);
       const users: User[] = usersJson ? JSON.parse(usersJson) : [];
 
+      // Trim and lowercase for checking
+      const trimmedUsername = username.trim().toLowerCase();
+      const trimmedEmail = email.trim().toLowerCase();
+
       // Check if user already exists
-      const userExists = users.find(u => u.email === email || u.username === username);
+      const userExists = users.find(u => 
+        u.email.toLowerCase() === trimmedEmail || 
+        u.username.toLowerCase() === trimmedUsername
+      );
+      
       if (userExists) {
         return { success: false, message: 'User already exists' };
       }
 
       const newUser: User = {
         id: Date.now().toString(),
-        username,
-        email,
+        username: username.trim(),
+        email: email.trim(),
         password,
       };
 
@@ -44,8 +52,11 @@ export const authService = {
       const usersJson = await AsyncStorage.getItem(USERS_KEY);
       const users: User[] = usersJson ? JSON.parse(usersJson) : [];
 
+      // Trim and lowercase for case-insensitive comparison
+      const input = emailOrUsername.trim().toLowerCase();
+
       const user = users.find(
-        u => (u.email === emailOrUsername || u.username === emailOrUsername) && u.password === password
+        u => (u.email.toLowerCase() === input || u.username.toLowerCase() === input) && u.password === password
       );
 
       if (!user) {
