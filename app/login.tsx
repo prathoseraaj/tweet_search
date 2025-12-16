@@ -23,7 +23,7 @@ export default function Login() {
     setLoading(false);
 
     if (result.success) {
-      router.replace("/home" as any);
+      router.replace("/(tabs)/home" as any);
     } else {
       Alert.alert('Error', result.message);
     }

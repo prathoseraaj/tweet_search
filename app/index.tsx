@@ -14,7 +14,7 @@ export default function Index() {
     // Small delay to show loading
     setTimeout(() => {
       if (isAuthenticated) {
-        router.replace("/home" as any);
+        router.replace("/(tabs)/home" as any);
       } else {
         router.replace("/login" as any);
       }

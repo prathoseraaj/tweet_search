@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
-import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { tweetService, Tweet } from '@/services/tweets';
-import { authService } from '@/services/auth';
 import { useTheme } from '@/context/ThemeContext';
 
-export default function Home() {
+export default function SearchPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [tweets, setTweets] = useState<Tweet[]>([]);
   const [loading, setLoading] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
 
   const isDark = theme === 'dark';
 
@@ -23,11 +21,6 @@ export default function Home() {
     const results = await tweetService.searchByHashtag(searchQuery);
     setTweets(results);
     setLoading(false);
-  };
-
-  const handleLogout = async () => {
-    await authService.logout();
-    router.replace("/login" as any);
   };
 
   const renderTweetCard = ({ item }: { item: Tweet }) => (
@@ -83,24 +76,10 @@ export default function Home() {
   return (
     <View className={`flex-1 ${isDark ? 'bg-[#15202B]' : 'bg-white'}`}>
       {/* Header */}
-      <View className={`px-4 pt-14 pb-4 ${isDark ? 'bg-[#15202B]' : 'bg-white'}`}>
-        <View className="flex-row justify-between items-center mb-6">
-          <Text className={`text-3xl font-bold ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
-            Tweet Search
-          </Text>
-          <View className="flex-row items-center">
-            <TouchableOpacity onPress={toggleTheme} className="mr-4 p-2">
-              <Ionicons 
-                name={isDark ? 'moon' : 'sunny'} 
-                size={24} 
-                color={isDark ? '#E7E9EA' : '#0F1419'} 
-              />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={handleLogout} className="p-2">
-              <Ionicons name="person-circle" size={28} color={isDark ? '#E7E9EA' : '#0F1419'} />
-            </TouchableOpacity>
-          </View>
-        </View>
+      <View className={`px-4 pt-14 pb-4 ${isDark ? 'bg-[#15202B]' : 'bg-white'} border-b ${isDark ? 'border-[#2F3336]' : 'border-[#E1E8ED]'}`}>
+        <Text className={`text-3xl font-bold mb-6 ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
+          Search
+        </Text>
 
         {/* Search Bar */}
         <View className={`rounded-2xl p-1 ${isDark ? 'bg-[#1E2732] border border-[#2F3336]' : 'bg-[#F7F9F9] border border-[#E1E8ED]'}`}>
@@ -120,7 +99,7 @@ export default function Home() {
               className="bg-[#1D9BF0] px-6 py-3 rounded-xl mr-1"
               onPress={handleSearch}
             >
-              <Text className="text-white font-semibold">Search Tweets</Text>
+              <Text className="text-white font-semibold">Search</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -132,20 +111,15 @@ export default function Home() {
           <ActivityIndicator size="large" color="#1D9BF0" />
         </View>
       ) : tweets.length > 0 ? (
-        <View className="flex-1">
-          <Text className={`text-2xl font-bold px-4 py-4 ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
-            Recent Search Results
-          </Text>
-          <FlatList
-            data={tweets}
-            renderItem={renderTweetCard}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={{ paddingBottom: 20 }}
-          />
-        </View>
+        <FlatList
+          data={tweets}
+          renderItem={renderTweetCard}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={{ paddingTop: 16, paddingBottom: 20 }}
+        />
       ) : searchQuery ? (
         <View className="flex-1 justify-center items-center px-8">
-          <Ionicons name="search" size={64} color={isDark ? '#71767B' : '#536471'} />
+          <Ionicons name="search-circle-outline" size={80} color={isDark ? '#71767B' : '#536471'} />
           <Text className={`text-xl font-semibold mt-4 ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
             No tweets found
           </Text>
@@ -155,7 +129,7 @@ export default function Home() {
         </View>
       ) : (
         <View className="flex-1 justify-center items-center px-8">
-          <Ionicons name="search" size={64} color={isDark ? '#71767B' : '#536471'} />
+          <Ionicons name="search-circle-outline" size={80} color={isDark ? '#71767B' : '#536471'} />
           <Text className={`text-xl font-semibold mt-4 ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
             Search for tweets
           </Text>
