@@ -1,7 +1,7 @@
-import { authService } from "@/services/auth";
+import React, { useEffect } from "react";
+import { View, ActivityIndicator } from "react-native";
 import { router } from "expo-router";
-import { useEffect } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { authService } from "@/services/auth";
 
 export default function Index() {
   useEffect(() => {
@@ -22,17 +22,8 @@ export default function Index() {
   };
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1 justify-center items-center bg-[#15202B]">
       <ActivityIndicator size="large" color="#1D9BF0" />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#15202B',
-  },
-});

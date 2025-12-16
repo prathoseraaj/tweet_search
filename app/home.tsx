@@ -109,7 +109,7 @@ export default function Home() {
               <Ionicons name="search" size={20} color={isDark ? '#71767B' : '#536471'} />
               <TextInput
                 className={`flex-1 ml-3 text-base ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}
-                placeholder="Enter hashtag (e.g., #Flutter)"
+                placeholder="Search hashtags..."
                 placeholderTextColor={isDark ? '#71767B' : '#536471'}
                 value={searchQuery}
                 onChangeText={setSearchQuery}
