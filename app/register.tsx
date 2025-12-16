@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
-import { authService } from '@/services/auth';
 import { useTheme } from '@/context/ThemeContext';
+import { authService } from '@/services/auth';
 import { colors } from '@/utils/styles';
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function Register() {
   const [username, setUsername] = useState('');

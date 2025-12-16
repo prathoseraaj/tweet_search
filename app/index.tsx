@@ -1,7 +1,7 @@
-import { useEffect } from "react";
-import { View, ActivityIndicator, StyleSheet } from "react-native";
-import { router } from "expo-router";
 import { authService } from "@/services/auth";
+import { router } from "expo-router";
+import { useEffect } from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 export default function Index() {
   useEffect(() => {

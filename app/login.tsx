@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 import { authService } from '@/services/auth';
 import { useTheme } from '@/context/ThemeContext';
-import { colors } from '@/utils/styles';
 
 export default function Login() {
   const [emailOrUsername, setEmailOrUsername] = useState('');
@@ -12,7 +11,6 @@ export default function Login() {
   const { theme } = useTheme();
 
   const isDark = theme === 'dark';
-  const styles = createStyles(isDark);
 
   const handleLogin = async () => {
     if (!emailOrUsername || !password) {
@@ -34,23 +32,33 @@ export default function Login() {
   return (
     <KeyboardAvoidingView 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
+      className="flex-1"
     >
       <ScrollView 
-        contentContainerStyle={styles.scrollContent}
-        style={styles.container}
+        contentContainerStyle={{ flexGrow: 1 }}
+        className={`${isDark ? 'bg-[#15202B]' : 'bg-white'}`}
       >
-        <View style={styles.content}>
-          <View style={styles.header}>
-            <Text style={styles.title}>Welcome Back</Text>
-            <Text style={styles.subtitle}>Sign in to continue</Text>
+        <View className="flex-1 justify-center px-8">
+          <View className="mb-12">
+            <Text className={`text-4xl font-bold mb-2 ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
+              Welcome Back
+            </Text>
+            <Text className={`text-base ${isDark ? 'text-[#71767B]' : 'text-[#536471]'}`}>
+              Sign in to continue
+            </Text>
           </View>
 
-          <View style={styles.formContainer}>
-            <View style={styles.inputContainer}>
-              <Text style={styles.label}>Email or Username</Text>
+          <View>
+            <View className="mb-4">
+              <Text className={`text-sm font-medium mb-2 ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
+                Email or Username
+              </Text>
               <TextInput
-                style={styles.input}
+                className={`px-4 py-4 rounded-xl text-base ${
+                  isDark 
+                    ? 'bg-[#1E2732] text-[#E7E9EA] border border-[#2F3336]' 
+                    : 'bg-[#F7F9F9] text-[#0F1419] border border-[#E1E8ED]'
+                }`}
                 placeholder="Enter your email or username"
                 placeholderTextColor={isDark ? '#71767B' : '#536471'}
                 value={emailOrUsername}
@@ -59,10 +67,16 @@ export default function Login() {
               />
             </View>
 
-            <View style={styles.inputContainer}>
-              <Text style={styles.label}>Password</Text>
+            <View className="mb-4">
+              <Text className={`text-sm font-medium mb-2 ${isDark ? 'text-[#E7E9EA]' : 'text-[#0F1419]'}`}>
+                Password
+              </Text>
               <TextInput
-                style={styles.input}
+                className={`px-4 py-4 rounded-xl text-base ${
+                  isDark 
+                    ? 'bg-[#1E2732] text-[#E7E9EA] border border-[#2F3336]' 
+                    : 'bg-[#F7F9F9] text-[#0F1419] border border-[#E1E8ED]'
+                }`}
                 placeholder="Enter your password"
                 placeholderTextColor={isDark ? '#71767B' : '#536471'}
                 value={password}
@@ -72,19 +86,21 @@ export default function Login() {
             </View>
 
             <TouchableOpacity
-              style={styles.button}
+              className="bg-[#1D9BF0] py-4 rounded-xl mt-6"
               onPress={handleLogin}
               disabled={loading}
             >
-              <Text style={styles.buttonText}>
+              <Text className="text-white text-center font-semibold text-base">
                 {loading ? 'Signing in...' : 'Sign In'}
               </Text>
             </TouchableOpacity>
 
-            <View style={styles.footer}>
-              <Text style={styles.footerText}>Don't have an account? </Text>
+            <View className="flex-row justify-center mt-6">
+              <Text className={`${isDark ? 'text-[#71767B]' : 'text-[#536471]'}`}>
+                Don't have an account?{' '}
+              </Text>
               <TouchableOpacity onPress={() => router.push("/register" as any)}>
-                <Text style={styles.linkText}>Sign Up</Text>
+                <Text className="text-[#1D9BF0] font-semibold">Sign Up</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -93,77 +109,3 @@ export default function Login() {
     </KeyboardAvoidingView>
   );
 }
-
-const createStyles = (isDark: boolean) => StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: isDark ? colors.dark.bg : colors.light.bg,
-  },
-  scrollContent: {
-    flexGrow: 1,
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 32,
-  },
-  header: {
-    marginBottom: 48,
-  },
-  title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    marginBottom: 8,
-    color: isDark ? colors.dark.text : colors.light.text,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: isDark ? colors.dark.textSecondary : colors.light.textSecondary,
-  },
-  formContainer: {
-    gap: 16,
-  },
-  inputContainer: {
-    marginBottom: 16,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '500',
-    marginBottom: 8,
-    color: isDark ? colors.dark.text : colors.light.text,
-  },
-  input: {
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    borderRadius: 12,
-    fontSize: 16,
-    backgroundColor: isDark ? colors.dark.card : colors.light.card,
-    borderWidth: 1,
-    borderColor: isDark ? colors.dark.border : colors.light.border,
-    color: isDark ? colors.dark.text : colors.light.text,
-  },
-  button: {
-    backgroundColor: colors.primary,
-    paddingVertical: 16,
-    borderRadius: 12,
-    marginTop: 24,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    textAlign: 'center',
-    fontWeight: '600',
-    fontSize: 16,
-  },
-  footer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginTop: 24,
-  },
-  footerText: {
-    color: isDark ? colors.dark.textSecondary : colors.light.textSecondary,
-  },
-  linkText: {
-    color: colors.primary,
-    fontWeight: '600',
-  },
-});
