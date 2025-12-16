@@ -2,7 +2,7 @@
 
 A React Native mobile application for searching tweets by hashtag, featuring user authentication, dark/light mode theming, and a modern UI.
 
-## 📱 Features
+## Features
 
 ### 1. User Authentication
 - **Register**: Create a new account with username, email, and password
@@ -30,7 +30,7 @@ A React Native mobile application for searching tweets by hashtag, featuring use
 - **User Avatars**: Profile picture placeholders
 - **Hashtag Highlighting**: Clickable hashtags in blue
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework**: React Native with Expo
 - **Styling**: NativeWind (Tailwind CSS for React Native)
@@ -39,7 +39,7 @@ A React Native mobile application for searching tweets by hashtag, featuring use
 - **Language**: TypeScript
 - **Icons**: Expo Vector Icons (Ionicons)
 
-## 📦 Installation
+## Installation
 
 1. **Clone the repository**
    ```bash
@@ -61,7 +61,7 @@ A React Native mobile application for searching tweets by hashtag, featuring use
    - **iOS**: Press `i` or run `npm run ios` (macOS only)
    - **Web**: Press `w` or run `npm run web`
 
-## 📱 How to Use
+## How to Use
 
 ### First Time Setup
 1. Launch the app
@@ -79,7 +79,7 @@ A React Native mobile application for searching tweets by hashtag, featuring use
 3. **Toggle Theme**: Tap the moon/sun icon in the header
 4. **Logout**: Tap the profile icon in the header
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 intern/
@@ -101,27 +101,7 @@ intern/
 └── package.json             # Dependencies
 ```
 
-## 🎨 Design Features
-
-### Color Scheme
-- **Primary**: `#1D9BF0` (Twitter Blue)
-- **Dark Theme**:
-  - Background: `#15202B`
-  - Cards: `#1E2732`
-  - Text: `#E7E9EA`
-- **Light Theme**:
-  - Background: `#FFFFFF`
-  - Cards: `#F7F9F9`
-  - Text: `#0F1419`
-
-### UI Components
-- Rounded corners (12-16px)
-- Card-based layout
-- Smooth transitions
-- Responsive text sizing
-- Icon-based navigation
-
-## 🔒 Security Note
+## Security Note
 
 This app uses local storage (AsyncStorage) for demonstration purposes. In a production environment, you should:
 - Use proper backend authentication
@@ -130,7 +110,7 @@ This app uses local storage (AsyncStorage) for demonstration purposes. In a prod
 - Add biometric authentication
 - Use HTTPS for API calls
 
-## 📊 Mock Data
+## Mock Data
 
 The app includes 10 pre-populated tweets covering various hashtags:
 - #Flutter
@@ -141,7 +121,7 @@ The app includes 10 pre-populated tweets covering various hashtags:
 - #UIDesign
 - And more...
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Metro Bundler Issues
 ```bash
@@ -159,7 +139,7 @@ rm -rf node_modules
 npm install
 ```
 
-## 📝 Notes
+## Notes
 
 - Authentication is handled locally using AsyncStorage
 - All tweet data is static/mock data
@@ -167,7 +147,7 @@ npm install
 - Session persists between app launches
 - Theme preference is saved locally
 
-## 🚀 Future Enhancements
+## Future Enhancements
 
 - [ ] Integration with Twitter API
 - [ ] Real-time tweet updates
@@ -177,10 +157,3 @@ npm install
 - [ ] Push notifications
 - [ ] Tweet composition
 
-## 📄 License
-
-This project was created for internship evaluation purposes.
-
----
-
-**Developed with ❤️ using React Native and Expo**
